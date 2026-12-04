@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://ajayrportfolio.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+html{overflow-x:hidden}
 :root{--bg:#0a0b0d;--bg2:#111317;--fg:#eceef1;--mut:#979ea8;--line:rgba(225,230,238,.12);--card:rgba(255,255,255,.04);--acc:#d4d9e1;--glow:rgba(190,200,220,.18)}
 :root[data-theme=light]{--bg:#eceef1;--bg2:#e0e3e8;--fg:#13151a;--mut:#575d66;--line:rgba(20,22,26,.14);--card:rgba(255,255,255,.65);--acc:#2c3139;--glow:rgba(60,70,90,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -94,16 +95,72 @@ input,textarea{box-shadow:inset 6px 6px 12px rgba(0,0,0,.35),inset -4px -4px 10p
 .card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 40%)}
 :root[data-theme=light] .card:before{background:linear-gradient(120deg,rgba(255,255,255,.7),transparent 45%)}
 .card{position:relative}
+/* Cinematic hero */
+#home.hero-section{position:relative;isolation:isolate;max-width:1440px;min-height:min(960px,100vh);grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,5vw,80px);padding:clamp(118px,15vh,168px) 7vw 76px}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+.hero-eyebrow:before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--acc))}
+#home h1{font-size:clamp(72px,10.5vw,142px);line-height:.9;letter-spacing:-.075em;margin:0 0 22px;background:linear-gradient(180deg,#fff 8%,#c9ced6 48%,#858c97 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 28px rgba(0,0,0,.32))}
+#home .role{font-size:clamp(15px,1.45vw,19px);font-weight:600;letter-spacing:.42em}
+.hero-lead{max-width:500px;margin:22px 0 0;color:var(--mut);font-size:clamp(16px,1.6vw,19px);line-height:1.75}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 2px}
+.hero-pill{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--cardbg);box-shadow:var(--sh);font-size:12px;color:var(--fg);white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#home .hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:13px 22px;font-weight:600}
+#home .hero-actions .btn:first-child{background:linear-gradient(145deg,#f3f5f8,#b8bec8);color:#171a1f;border-color:rgba(255,255,255,.8);box-shadow:0 14px 30px rgba(0,0,0,.24),inset 0 1px 0 #fff}
+:root[data-theme=light] #home h1{background:linear-gradient(180deg,#111419 4%,#505762 52%,#a7adb7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 8px 8px rgba(70,82,105,.24))}
+:root[data-theme=light] #home .hero-actions .btn:first-child{background:linear-gradient(145deg,#303640,#111419);color:#f3f5f8;border-color:rgba(255,255,255,.22);box-shadow:14px 18px 30px rgba(40,50,70,.34),-8px -8px 20px rgba(255,255,255,.78),inset 1px 1px 0 rgba(255,255,255,.16)}
+.stage.hero-visual{position:relative;isolation:isolate;width:100%;height:clamp(480px,66vh,640px);min-height:480px;display:grid;place-items:center;perspective:1150px;transform-style:preserve-3d;transition:transform .18s ease-out;--tilt-x:0deg;--tilt-y:0deg;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
+.stage.hero-visual:after{bottom:1%;left:50%;width:72%;height:40px;margin-left:-36%;z-index:0;filter:blur(11px)}
+.hero-floor{position:absolute;z-index:0;left:-4%;right:-4%;bottom:4%;height:45%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 35px,rgba(202,210,222,.13) 36px,transparent 37px),repeating-linear-gradient(90deg,transparent 0 35px,rgba(202,210,222,.13) 36px,transparent 37px);transform:rotateX(67deg) translateZ(-62px);transform-origin:center bottom;mask-image:radial-gradient(ellipse at center,black 10%,transparent 72%);pointer-events:none}
+:root[data-theme=light] .hero-floor{background:repeating-linear-gradient(0deg,transparent 0 35px,rgba(73,83,100,.15) 36px,transparent 37px),repeating-linear-gradient(90deg,transparent 0 35px,rgba(73,83,100,.15) 36px,transparent 37px)}
+.ph{z-index:2;width:min(420px,76vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:none}
+.ph:before{inset:5% 7% 0;border-radius:44% 44% 28px 28px;transform:translateZ(-55px);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 46%,rgba(0,0,0,.18));box-shadow:var(--sh);backdrop-filter:blur(12px)}
+.ph:after{width:76%;height:76%;left:12%;top:12%;border-color:rgba(220,226,236,.16);transform:translateZ(-115px) scale(1.13)}
+.ph img{inset:3% 3% 0;width:94%;height:97%;object-position:center bottom;transform:translateZ(42px);filter:drop-shadow(0 28px 34px rgba(0,0,0,.45))}
+:root[data-theme=light] .ph:before{background:linear-gradient(145deg,#fff 0%,#e9edf2 50%,#d1d6de 100%);box-shadow:18px 24px 44px rgba(70,82,105,.26),-12px -12px 30px rgba(255,255,255,.95),inset 1px 1px 0 #fff}
+:root[data-theme=light] .ph img{filter:drop-shadow(14px 26px 23px rgba(60,72,95,.32))}
+.hero-object{position:absolute;z-index:4;pointer-events:none;transform-style:preserve-3d;filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))}
+.motion-ready .hero-object{animation:object-float 7s ease-in-out infinite}
+.chart-object{left:1%;bottom:20%;width:145px;height:134px;transform:translateZ(72px) rotateY(-27deg) rotateX(7deg);animation-delay:-1.6s!important}
+.chart-bars{position:absolute;inset:15px 8px 20px 20px;display:flex;align-items:flex-end;gap:11px;transform:rotateX(8deg) rotateY(-12deg);transform-style:preserve-3d}
+.chart-bars i{position:relative;display:block;width:20px;height:var(--bar-height);border:1px solid rgba(255,255,255,.55);border-radius:3px 3px 1px 1px;background:linear-gradient(100deg,#727985 0%,#e6e9ee 48%,#9da4ae 100%);box-shadow:inset 1px 0 1px rgba(255,255,255,.75),0 8px 12px rgba(0,0,0,.18);transform:translateZ(var(--bar-depth,0px))}
+.chart-bars i:before{content:"";position:absolute;left:2px;right:-7px;top:-7px;height:7px;transform:skewY(-35deg);transform-origin:left bottom;background:linear-gradient(90deg,#f4f6f8,#aeb4be);border:1px solid rgba(255,255,255,.55);border-bottom:0}
+.chart-bars i:after{content:"";position:absolute;top:-4px;right:-8px;width:7px;height:100%;transform:skewY(35deg);transform-origin:left top;background:linear-gradient(180deg,#9198a3,#535a65);border-right:1px solid rgba(255,255,255,.22)}
+.network-object{top:8%;right:-1%;width:150px;height:130px;transform:translateZ(145px) rotateY(-12deg) rotateX(8deg);animation-delay:-3.2s!important}
+.network-object svg{width:100%;height:100%;overflow:visible}
+.network-object line{stroke:rgba(201,210,223,.36);stroke-width:1.2}
+.network-object circle{fill:url(#node-metal);stroke:rgba(255,255,255,.72);stroke-width:1;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+:root[data-theme=light] .network-object line{stroke:rgba(70,80,96,.3)}
+.database-object{right:1%;bottom:9%;width:92px;height:122px;transform:translateZ(105px) rotateY(15deg) rotateX(-4deg);animation-delay:-4.6s!important}
+.db-layer{position:absolute;left:7px;width:78px;height:31px;border:1px solid rgba(255,255,255,.75);border-radius:50% / 24%;background:linear-gradient(90deg,#737a85 0%,#fafbfc 28%,#bbc1ca 64%,#656c77 100%);box-shadow:0 8px 14px rgba(0,0,0,.22),inset 0 2px 4px rgba(255,255,255,.9)}
+.db-layer:before{content:"";position:absolute;inset:-2px -1px 50%;border:1px solid rgba(255,255,255,.88);border-radius:50%;background:linear-gradient(160deg,#fff,#aab1bb 72%);box-shadow:inset 0 2px 3px rgba(255,255,255,.85)}
+.db-layer:nth-child(1){top:0;z-index:3}.db-layer:nth-child(2){top:29px;z-index:2}.db-layer:nth-child(3){top:58px;z-index:1}
+.db-layer span{position:absolute;right:9px;top:15px;width:3px;height:3px;border-radius:50%;background:#68707b;box-shadow:0 0 0 2px rgba(255,255,255,.42)}
+:root[data-theme=light] .hero-object{filter:drop-shadow(10px 16px 14px rgba(70,82,105,.28))}
+@keyframes object-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+nav{width:max-content;box-shadow:var(--sh);background:var(--cardbg)}
+nav a{transition:color .25s,background .25s,box-shadow .25s}
+nav a.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 5px 12px rgba(0,0,0,.18)}
+:root[data-theme=light] nav a.on{background:linear-gradient(145deg,#303640,#111419);color:#fff}
+nav button{line-height:1}
+@media(max-width:1000px){#home.hero-section{grid-template-columns:1fr;gap:28px;padding-top:132px;padding-bottom:60px}.hero-copy{max-width:760px;margin:0 auto;text-align:center}.hero-eyebrow{justify-content:center}.hero-eyebrow:before{display:none}.hero-lead{margin-left:auto;margin-right:auto}.hero-pills,.hero-actions{justify-content:center}.stage.hero-visual{order:2;width:min(620px,100%);height:clamp(440px,75vw,590px);margin:0 auto}}
+@media(max-width:640px){nav{top:10px;max-width:calc(100vw - 20px);gap:0;padding:5px}nav img{height:22px;margin:0 6px}nav a,nav button{font-size:11px;padding:8px 9px}#home.hero-section{padding:112px 6vw 44px;min-height:auto;gap:12px}.hero-eyebrow{font-size:9px;letter-spacing:.2em;margin-bottom:20px}#home h1{font-size:clamp(68px,18vw,100px);margin-bottom:18px}#home .role{font-size:14px;letter-spacing:.32em}.hero-lead{font-size:16px;margin-top:18px}.hero-pills{gap:7px;margin-top:20px}.hero-pill{font-size:11px;padding:8px 11px}.hero-actions{gap:9px;margin-top:20px}#home .hero-actions .btn{padding:12px 16px;font-size:13px}.stage.hero-visual{height:min(118vw,490px);min-height:370px;margin-top:4px}.ph{width:min(420px,76vw)}.chart-object{left:-2%;bottom:18%;transform:translateZ(36px) scale(.76) rotateY(-25deg)}.network-object{top:7%;right:-5%;transform:translateZ(70px) scale(.76)}.database-object{right:-2%;bottom:8%;transform:translateZ(50px) scale(.76)}.hero-floor{bottom:2%;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.stage.hero-visual{transform:none!important}.hero-object{animation:none!important}.card,.btn,.hero-pill{transition:none!important}}
+@supports not (transform-style:preserve-3d){.stage.hero-visual{perspective:none}.hero-object{transform:none!important}.hero-floor{transform:none;opacity:.2}}
 </style></head><body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <nav aria-label="Main"><img src="/Logo.png" alt="Ajay R logo">
-<a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a><a href="#experience">Experience</a><a href="#resume">Resume</a><a href="#contact">Contact</a><button id="th" aria-label="Toggle theme">◐</button></nav>
+<a href="#home" class="on" aria-current="page">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a><a href="#experience">Experience</a><a href="#resume">Resume</a><a href="#contact">Contact</a><button id="th" type="button" aria-label="Toggle theme" aria-pressed="false">◐</button></nav>
 <main>
-<section id="home"><div><div class="eb">Data Science • AI • Analytics</div><h1>Ajay R</h1><div class="role">Data Scientist</div>
-<p class="lead">Building intelligent systems with data, machine learning, analytics and AI.</p>
-<a class="btn" href="#projects">View Projects →</a><a class="btn" href="/Ajay_R%20Resume.pdf">Download Resume ↓</a></div>
-<div class="stage"><div class="ph" id="ph"><img src="/Ajay_Profile_cutout.png" alt="Portrait of Ajay R">
-<span class="tag" style="left:-4%;top:14%">Data Driven</span><span class="tag" style="right:-4%;top:30%;animation-delay:.8s">AI Powered</span><span class="tag" style="left:0;bottom:22%;animation-delay:1.6s">Real World Projects</span><span class="tag" style="right:2%;bottom:8%;animation-delay:2.4s">Continuous Learning</span></div></div></section>
+<section id="home" class="hero-section"><div class="hero-copy"><div class="hero-eyebrow">Data Science • AI • Analytics</div><h1>AJAY R</h1><div class="role">Data Scientist</div>
+<p class="hero-lead">Building intelligent systems with data, machine learning, analytics and AI.</p>
+<div class="hero-pills" aria-label="Approach"><span class="hero-pill">Data Driven</span><span class="hero-pill">AI Powered</span><span class="hero-pill">Real World Projects</span><span class="hero-pill">Continuous Learning</span></div>
+<div class="hero-actions"><a class="btn p" href="#projects">View Projects <span aria-hidden="true">→</span></a><a class="btn" href="/Ajay_R%20Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a></div></div>
+<div class="stage hero-visual" id="hero-visual" aria-label="Portrait with dimensional data-inspired forms"><div class="hero-floor" aria-hidden="true"></div><div class="ph" id="ph"><img src="/Ajay_Profile.png" alt="Portrait of Ajay R"></div>
+<div class="hero-object chart-object" aria-hidden="true"><div class="chart-bars"><i style="--bar-height:32px;--bar-depth:2px"></i><i style="--bar-height:51px;--bar-depth:6px"></i><i style="--bar-height:43px;--bar-depth:10px"></i><i style="--bar-height:78px;--bar-depth:14px"></i><i style="--bar-height:68px;--bar-depth:18px"></i></div></div>
+<div class="hero-object network-object" aria-hidden="true"><svg viewBox="0 0 160 140" focusable="false"><defs><radialGradient id="node-metal" cx="32%" cy="24%"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d5dae2"/><stop offset="1" stop-color="#747b86"/></radialGradient></defs><g><line x1="20" y1="35" x2="75" y2="18"/><line x1="20" y1="35" x2="76" y2="65"/><line x1="20" y1="35" x2="25" y2="102"/><line x1="75" y1="18" x2="135" y2="32"/><line x1="75" y1="18" x2="76" y2="65"/><line x1="76" y1="65" x2="135" y2="32"/><line x1="76" y1="65" x2="137" y2="100"/><line x1="25" y1="102" x2="76" y2="65"/><line x1="25" y1="102" x2="81" y2="122"/><line x1="76" y1="65" x2="81" y2="122"/><line x1="76" y1="65" x2="137" y2="100"/><line x1="81" y1="122" x2="137" y2="100"/><line x1="135" y1="32" x2="137" y2="100"/></g><g><circle cx="20" cy="35" r="11"/><circle cx="75" cy="18" r="11"/><circle cx="76" cy="65" r="12"/><circle cx="25" cy="102" r="11"/><circle cx="81" cy="122" r="11"/><circle cx="135" cy="32" r="11"/><circle cx="137" cy="100" r="11"/></g></svg></div>
+<div class="hero-object database-object" aria-hidden="true"><div class="db-layer"><span></span></div><div class="db-layer"><span></span></div><div class="db-layer"><span></span></div></div></div></section>
 <div class="mq"><div>TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; TURNING DATA INTO INTELLIGENT DECISIONS &nbsp;•&nbsp; </div></div>
 
 <section id="about" class="rv"><div class="eb">About</div><h2>Engineering a practical path to data science.</h2>
@@ -152,45 +209,262 @@ input,textarea{box-shadow:inset 6px 6px 12px rgba(0,0,0,.35),inset -4px -4px 10p
 <footer><a href="#home" style="text-decoration:none"><img src="/Logo.png" alt="Ajay R logo"> Ajay R</a><span>Data Scientist</span><span><a href="https://github.com/BinaryNest-247">GitHub</a> · <a href="https://www.linkedin.com/in/ajay2327/">LinkedIn</a> · <a href="mailto:ajayrajagopal2011@gmail.com">Email</a></span><span>Coimbatore, Tamil Nadu · © 2026 Ajay R. All rights reserved.</span></footer>
 <div id="lb"><img alt=""></div>
 <script>
-(function(){
-var R=document.documentElement,$=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-$('#th').onclick=function(){R.setAttribute('data-theme',R.getAttribute('data-theme')==='light'?'dark':'light')};
-var io=new IntersectionObserver(function(e){e.forEach(function(x){x.isIntersecting&&x.target.classList.add('in')})},{threshold:.1});$$('.rv').forEach(function(s){io.observe(s)});
-var L=$$('nav a'),io2=new IntersectionObserver(function(e){e.forEach(function(x){x.isIntersecting&&L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
-L.forEach(function(a){io2.observe($(a.getAttribute('href')))});
-// photo tilt
-var ph=$('#ph');addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform='rotateY('+x*18+'deg) rotateX('+-y*14+'deg)'});
-// card tilt
-$$('.tilt').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='rotateY('+x*8+'deg) rotateX('+-y*8+'deg) translateZ(8px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
-// 3D carousel
-var im=$$('#car img'),n=im.length,cur=0,inn=$('#car .in'),step=360/n,rad=Math.round(innerWidth<820?230:330);
-im.forEach(function(m,i){m.style.transform='rotateY('+i*step+'deg) translateZ('+rad+'px)';m.onclick=function(){$('#lb img').src=m.src;$('#lb').classList.add('on')}});
-function go(d){cur+=d;inn.style.transform='translateZ(-'+rad+'px) rotateY('+-cur*step+'deg)'}go(0);
-$('#nx').onclick=function(){go(1)};$('#pv').onclick=function(){go(-1)};setInterval(function(){document.hidden||go(1)},5000);
-$('#lb').onclick=function(){this.classList.remove('on')};
-// form (edit ENDPOINT / field names to match your /api contact function)
-var ENDPOINT='/api/contact';
-var validEmail=function(email){var at=email.indexOf('@');if(email.length>254||at<1||at!==email.lastIndexOf('@'))return false;var local=email.slice(0,at),domain=email.slice(at+1);return local.length<=64&&domain.length<=253&&/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(local)&&/^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(domain)};
-$('#cf').onsubmit=async function(e){e.preventDefault();var f=e.target,m=$('#fm'),b=f.querySelector('button');
-var d={name:f.n.value.trim(),email:f.e.value.trim(),message:f.m.value.trim()};
-if(!d.name||!validEmail(d.email)||!d.message){m.textContent='Please enter your name, a valid email address, and a message.';return}
-b.disabled=true;m.textContent='Sending…';
-try{var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}),data=await r.json().catch(function(){return null});
-if(!r.ok){var message=data&&data.message;if(!message&&r.status===501)message='The current local server does not support the contact API. Start the site with npm run dev.';throw new Error(message||'Unable to send your message (HTTP '+r.status+').')}
-m.textContent='Thank you! Your message has been sent.';f.reset()}
-catch(err){m.textContent=(err.message||'Could not send right now.')+' Please email ';var a=document.createElement('a');a.href='mailto:ajay2315q@gmail.com';a.textContent='ajay2315q@gmail.com';m.appendChild(a);m.append('.')}
-b.disabled=false};
-// custom cursor
-var cu=document.createElement('div');cu.className='cur';document.body.appendChild(cu);
-addEventListener('pointermove',function(e){cu.style.opacity=1;cu.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';cu.classList.toggle('big',!!e.target.closest('a,button,.card,.car img'))});
-// particles
-var c=$('#fx'),x=c.getContext('2d'),P=[],W,H,N=innerWidth<700?30:70;
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25});
-function d(){requestAnimationFrame(d);x.clearRect(0,0,W,H);var col=R.getAttribute('data-theme')==='light'?'60,70,90':'200,208,222';
-P.forEach(function(p,i){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;x.fillStyle='rgba('+col+',.5)';x.fillRect(p.x,p.y,1.6,1.6);
-for(var j=i+1;j<N;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<14000){x.strokeStyle='rgba('+col+','+(.14-dd/110000)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}})}
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)d();
+(function () {
+  var root = document.documentElement;
+  var $ = function (selector, scope) { return (scope || document).querySelector(selector); };
+  var $$ = function (selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)); };
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var canAnimate = !reducedMotion && typeof window.requestAnimationFrame === 'function';
+  if (canAnimate && window.CSS && CSS.supports('transform-style', 'preserve-3d')) {
+    root.classList.add('motion-ready');
+  }
+
+  var themeButton = $('#th');
+  function setTheme(theme) {
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    if (themeButton) themeButton.setAttribute('aria-pressed', String(theme === 'light'));
+    try { localStorage.setItem('portfolio-theme', theme); } catch (error) {}
+  }
+  var savedTheme;
+  try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (error) {}
+  if (savedTheme === 'light') setTheme('light');
+  if (themeButton) {
+    themeButton.addEventListener('click', function () {
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+  }
+
+  var navLinks = $$('nav a[href^="#"]');
+  function setActiveSection(id) {
+    navLinks.forEach(function (link) {
+      var active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('on', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  var sections = navLinks.map(function (link) {
+    return $(link.getAttribute('href'));
+  }).filter(Boolean);
+
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    $$('.rv').forEach(function (section) { revealObserver.observe(section); });
+
+    var activeObserver = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+      visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+      if (visible.length) setActiveSection(visible[0].target.id);
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(function (section) { activeObserver.observe(section); });
+  } else {
+    $$('.rv').forEach(function (section) { section.classList.add('in'); });
+    window.addEventListener('scroll', function () {
+      var current = sections.filter(function (section) {
+        return section.getBoundingClientRect().top < window.innerHeight * 0.55;
+      }).pop();
+      if (current) setActiveSection(current.id);
+    }, { passive: true });
+  }
+
+  var stage = $('#hero-visual');
+  if (stage && canAnimate && finePointer) {
+    stage.addEventListener('pointermove', function (event) {
+      var bounds = stage.getBoundingClientRect();
+      var x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      var y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      stage.style.setProperty('--tilt-x', (-y * 5).toFixed(2) + 'deg');
+      stage.style.setProperty('--tilt-y', (x * 7).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function () {
+      stage.style.setProperty('--tilt-x', '0deg');
+      stage.style.setProperty('--tilt-y', '0deg');
+    });
+  }
+
+  if (canAnimate && finePointer) {
+    $$('.tilt').forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var bounds = card.getBoundingClientRect();
+        var x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        var y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateZ(8px)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  var carouselImages = $$('#car img');
+  var carousel = $('#car .in');
+  var carouselIndex = 0;
+  var carouselStep = carouselImages.length ? 360 / carouselImages.length : 0;
+  var carouselRadius = 0;
+  function updateCarousel() {
+    carouselRadius = Math.round(window.innerWidth < 820 ? 230 : 330);
+    carouselImages.forEach(function (image, index) {
+      image.style.transform = 'rotateY(' + (index * carouselStep) + 'deg) translateZ(' + carouselRadius + 'px)';
+    });
+    if (carousel) {
+      carousel.style.transform = 'translateZ(-' + carouselRadius + 'px) rotateY(' + (-carouselIndex * carouselStep) + 'deg)';
+    }
+  }
+  function moveCarousel(direction) {
+    if (!carousel || !carouselImages.length) return;
+    carouselIndex += direction;
+    updateCarousel();
+  }
+  if (carouselImages.length && carousel) {
+    updateCarousel();
+    window.addEventListener('resize', updateCarousel);
+    carouselImages.forEach(function (image) {
+      image.addEventListener('click', function () {
+        var lightbox = $('#lb');
+        var imageView = $('#lb img');
+        if (lightbox && imageView) {
+          imageView.src = image.src;
+          imageView.alt = image.alt;
+          lightbox.classList.add('on');
+        }
+      });
+    });
+    var nextButton = $('#nx');
+    var previousButton = $('#pv');
+    if (nextButton) nextButton.addEventListener('click', function () { moveCarousel(1); });
+    if (previousButton) previousButton.addEventListener('click', function () { moveCarousel(-1); });
+    if (canAnimate) window.setInterval(function () {
+      if (!document.hidden) moveCarousel(1);
+    }, 5000);
+  }
+  var lightbox = $('#lb');
+  if (lightbox) lightbox.addEventListener('click', function () { lightbox.classList.remove('on'); });
+
+  var contactForm = $('#cf');
+  if (contactForm) {
+    var validEmail = function (email) {
+      var at = email.indexOf('@');
+      if (email.length > 254 || at < 1 || at !== email.lastIndexOf('@')) return false;
+      var local = email.slice(0, at);
+      var domain = email.slice(at + 1);
+      return local.length <= 64 && domain.length <= 253 &&
+        /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(local) &&
+        /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(domain);
+    };
+    contactForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var status = $('#fm');
+      var button = contactForm.querySelector('button');
+      var data = {
+        name: contactForm.elements.n.value.trim(),
+        email: contactForm.elements.e.value.trim(),
+        message: contactForm.elements.m.value.trim()
+      };
+      if (!data.name || !validEmail(data.email) || !data.message) {
+        status.textContent = 'Please enter your name, a valid email address, and a message.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        var response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        var result = await response.json().catch(function () { return null; });
+        if (!response.ok) {
+          var message = result && result.message;
+          if (!message && response.status === 501) {
+            message = 'The current local server does not support the contact API. Start the site with npm run dev.';
+          }
+          throw new Error(message || 'Unable to send your message (HTTP ' + response.status + ').');
+        }
+        status.textContent = 'Thank you! Your message has been sent.';
+        contactForm.reset();
+      } catch (error) {
+        status.textContent = (error.message || 'Could not send right now.') + ' Please email ';
+        var emailLink = document.createElement('a');
+        emailLink.href = 'mailto:ajay2315q@gmail.com';
+        emailLink.textContent = 'ajay2315q@gmail.com';
+        status.appendChild(emailLink);
+        status.append('.');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  if (finePointer && !reducedMotion) {
+    var cursor = document.createElement('div');
+    cursor.className = 'cur';
+    document.body.appendChild(cursor);
+    window.addEventListener('pointermove', function (event) {
+      cursor.style.opacity = '1';
+      cursor.style.transform = 'translate(' + event.clientX + 'px,' + event.clientY + 'px)';
+      cursor.classList.toggle('big', !!event.target.closest('a,button,.card,.car img'));
+    });
+  }
+
+  var canvas = $('#fx');
+  var context = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  if (canvas && context && canAnimate) {
+    var width = 0;
+    var height = 0;
+    var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    var particleCount = window.innerWidth < 700 ? 28 : 60;
+    var particles = [];
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    for (var index = 0; index < particleCount; index += 1) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: (Math.random() - 0.5) * 0.18
+      });
+    }
+    function drawParticles() {
+      window.requestAnimationFrame(drawParticles);
+      context.clearRect(0, 0, width, height);
+      var color = root.getAttribute('data-theme') === 'light' ? '60,70,90' : '200,208,222';
+      particles.forEach(function (particle, index) {
+        particle.x = (particle.x + particle.vx + width) % width;
+        particle.y = (particle.y + particle.vy + height) % height;
+        context.fillStyle = 'rgba(' + color + ',.45)';
+        context.fillRect(particle.x, particle.y, 1.5, 1.5);
+        for (var otherIndex = index + 1; otherIndex < particles.length; otherIndex += 1) {
+          var other = particles[otherIndex];
+          var dx = particle.x - other.x;
+          var dy = particle.y - other.y;
+          var distance = dx * dx + dy * dy;
+          if (distance < 14000) {
+            context.strokeStyle = 'rgba(' + color + ',' + (0.12 - distance / 125000) + ')';
+            context.beginPath();
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(other.x, other.y);
+            context.stroke();
+          }
+        }
+      });
+    }
+    drawParticles();
+  }
 })();
 </script>
 </body></html>
